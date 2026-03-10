@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ms-idtech
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 1
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        default_schema: idtech
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:liquibase/changelog-master.yml
+    drop-first: false
+    default-schema: idtech
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+client:
+  payment:
+    url: http://localhost:8082
